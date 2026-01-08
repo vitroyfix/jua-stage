@@ -1,0 +1,280 @@
+/* --- PAGE LAYOUT --- */
+.mapping-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: "Arial", sans-serif;
+}
+
+/* Map takes up full background */
+#map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* --- OVERLAYS (Navbar & Footer) --- */
+.mapping-navbar-overlay {
+  position: absolute;
+  top: 17px; /* Kept your specific adjustment */
+  left: 0;
+  width: 100%;
+  height: 80px; 
+  z-index: 3000;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
+}
+
+.mapping-navbar-overlay > * {
+  pointer-events: auto;
+  width: 100%;
+}
+
+.mapping-footer-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 3000;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* --- FLOATING WRAPPER --- */
+.mapping-content-wrapper {
+  position: absolute;
+  top: 90px;
+  bottom: 70px;
+  left: 2rem;
+  width: 400px;
+  z-index: 2000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* --- THE CARD (Map Controls) --- */
+.map-controls {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  padding: 1.5rem;
+  pointer-events: auto;
+  border: 1px solid #f3f4f6;
+}
+
+/* Typography */
+.controls-header h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1.2rem;
+  color: #111;
+}
+
+.subtitle {
+  margin: 0 0 1.2rem 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.control-group {
+  margin-bottom: 1.2rem;
+  position: relative; /* CRITICAL: Allows dropdown to position relative to this input */
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+input:focus {
+  outline: none;
+  background: #fff;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+/* Input with Button Side-by-Side */
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-btn input {
+  flex: 1;
+}
+
+.input-with-btn button {
+  padding: 0 1rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.input-with-btn button:hover {
+  background: #e5e7eb;
+  color: #000;
+}
+
+/* Lat/Lng Inputs Row */
+.coords-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.coords-row input {
+  flex: 1;
+}
+
+/* Buttons */
+.full-width-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #f59e0b; /* Brand Orange */
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.full-width-btn:hover {
+  background-color: #d97706;
+}
+
+/* Divider Text */
+.divider {
+  text-align: center;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.divider span {
+  background: #fff;
+  padding: 0 10px;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb;
+  z-index: 0;
+}
+
+/* Feedback Text */
+.location-feedback {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #059669;
+  font-weight: 500;
+  min-height: 1.2rem;
+}
+
+/* --- SEARCH RESULTS DROPDOWN --- */
+.search-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  
+  /* Scrollable if more than 5 results */
+  max-height: 220px;
+  overflow-y: auto;
+  
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  width: 100%;
+  
+  /* Positions the list floating above other elements */
+  position: absolute; 
+  top: 100%; 
+  left: 0;
+  z-index: 5000; /* High Z-Index to stay on top of the 'OR' divider */
+}
+
+.search-results-list li {
+  padding: 12px;
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.search-results-list li:last-child {
+  border-bottom: none;
+}
+
+/* Hover Effect: Orange background + Orange border strip */
+.search-results-list li:hover {
+  background-color: #fff7ed; 
+  border-left: 4px solid #f59e0b;
+  padding-left: 8px; /* Adjust padding to account for border */
+}
+
+.search-results-list li strong {
+  display: block;
+  color: #111;
+  font-weight: 600;
+}
+
+.search-results-list li small {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .mapping-content-wrapper {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    top: 80px;
+  }
+}

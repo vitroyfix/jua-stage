@@ -1,0 +1,114 @@
+/* Full-screen hero section (like Home) */
+.stages-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Arial", sans-serif;
+}
+
+/* Map fills the background */
+#map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Overlay container (NavBar + Cards) */
+.stages-overlay {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+/* Cards container */
+.stages-content {
+  background: rgba(255, 255, 255, 0.95); /* semi-transparent for map visibility */
+  padding: 1.5rem;
+  border-radius: 12px;
+  color: #111;
+  max-width: 400px;
+  margin-top: 2rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  max-height: 75vh; /* scrollable if many cards */
+}
+
+/* Title */
+.stages-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Grid inside cards container */
+.stages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0; /* joined cards */
+}
+
+/* Stage card sizes */
+.stage-card {
+  padding: 0.8rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.stage-card:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+/* Stage text styles */
+.stage-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: #111;
+}
+
+.stage-destination,
+.stage-coordinates {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 0.3rem;
+}
+
+.sacco-title {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.sacco-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0 0;
+}
+
+.sacco-item {
+  font-size: 0.85rem;
+  padding: 0.2rem 0;
+  color: #111;
+}
+
+/* Footer stays at bottom (if needed) */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+}

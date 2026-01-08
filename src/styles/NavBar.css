@@ -1,0 +1,176 @@
+/* NavBar.css */
+
+/* Navbar container */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white; /* semi-transparent over map */
+  color: black;
+  position: relative;
+  z-index: 10; /* above map */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  border-radius: 10px;
+}
+
+/* Logo Section */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.navbar-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.navbar-logo p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Links and Search Section */
+.navbar-links-search {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Navbar links */
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-links li a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+  color: #ffd700; /* gold highlight */
+}
+
+/* Optionally style the active link if using NavLink */
+.navbar-links li a.active {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* Search input */
+.navbar-search {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background-color: #11111134;
+  color: #111;
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+.navbar-search::placeholder {
+  color: #999;
+}
+
+.navbar-search:focus {
+  border: 1px solid #ffd700;
+  background-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .navbar-links-search {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .navbar-links li a {
+    width: 100%;
+  }
+
+  .navbar-search {
+    width: 100%;
+  }
+}
+/* ... existing styles ... */
+
+/* Wrapper to handle relative positioning */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px; /* Or whatever width your search bar is */
+}
+
+/* The Search Input Container */
+.search-container {
+  background: white;
+  border-radius: 8px;
+  padding: 5px 10px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+}
+
+/* The Dropdown List */
+.suggestions-list {
+  position: absolute;
+  top: 105%; /* Push it just below the input */
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 1000; /* Ensure it sits on top of everything else */
+  overflow: hidden;
+}
+
+/* Individual Items */
+.suggestions-list li {
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.suggestions-list li:last-child {
+  border-bottom: none;
+}
+
+.suggestions-list li:hover {
+  background-color: #f3f4f6;
+  color: #2563eb; /* Blue text on hover */
+}
