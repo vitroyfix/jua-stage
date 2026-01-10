@@ -222,7 +222,7 @@ const Mapping = () => {
               <div className="control-group">
                 <label>Search Any place you know</label>
                 <div className="input-with-btn">
-                  <input type="text" value={placeInput} onChange={(e) => setPlaceInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearchPlace()} placeholder="e.g. Juja Stage" />
+                  <input type="text" value={placeInput} onChange={(e) => setPlaceInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearchPlace()} placeholder="Try any place you know" />
                   <button onClick={handleSearchPlace} disabled={isLoading}>{isLoading ? "..." : "Search"}</button>
                 </div>
                 {searchResults.length > 0 && (
