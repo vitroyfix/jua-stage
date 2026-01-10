@@ -31,13 +31,18 @@
 
 /* Cards container */
 .stages-content {
-  background: rgba(255, 255, 255, 0.95); /* semi-transparent for map visibility */
+  background: rgba(
+    255,
+    255,
+    255,
+    0.95
+  ); /* semi-transparent for map visibility */
   padding: 1.5rem;
   border-radius: 12px;
   color: #111;
   max-width: 400px;
   margin-top: 2rem;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
   overflow-y: auto;
   max-height: 75vh; /* scrollable if many cards */
 }
@@ -102,13 +107,4 @@
   font-size: 0.85rem;
   padding: 0.2rem 0;
   color: #111;
-}
-
-/* Footer stays at bottom (if needed) */
-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 20;
 }

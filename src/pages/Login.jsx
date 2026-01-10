@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient"; // Import Supabase
 import NavBar from "../components/layout/NavBar";
-import Footer from "../components/layout/Footer";
-import "../styles/Login.css"; 
+import "../styles/Login.css";
 
 const Login = () => {
   // Switched 'username' to 'email' for Supabase default auth
@@ -35,10 +34,10 @@ const Login = () => {
 
       if (data.session) {
         // 2. Success!
-        // Supabase manages the session automatically, but if your 
+        // Supabase manages the session automatically, but if your
         // ProtectedRoute checks for 'adminToken', we can set it here manually.
         localStorage.setItem("adminToken", data.session.access_token);
-        
+
         navigate("/admin");
       }
     } catch (err) {
@@ -52,12 +51,11 @@ const Login = () => {
   return (
     <div className="login-page">
       <NavBar />
-      
+
       <div className="login-container">
         <div className="login-card">
           <h2>Admin Login</h2>
           <form onSubmit={handleLogin}>
-            
             {/* Switched Input from Username to Email */}
             <div className="form-group">
               <label>Email Address</label>
@@ -91,8 +89,6 @@ const Login = () => {
           </form>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 };

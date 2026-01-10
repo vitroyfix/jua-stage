@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { supabase } from "../supabaseClient";
 import NavBar from "../components/layout/NavBar";
-import Footer from "../components/layout/Footer";
 import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
 import "../styles/Contact.css";
 
@@ -28,8 +27,8 @@ const Contact = () => {
       // 1. UPDATED: Sending to the 'messages' table
       const { error } = await supabase.from("messages").insert([
         {
-          name: formData.name,       // Matches DB column 'name'
-          email: formData.email,     // Matches DB column 'email'
+          name: formData.name, // Matches DB column 'name'
+          email: formData.email, // Matches DB column 'email'
           subject: formData.subject, // Matches DB column 'subject'
           message: formData.message, // Matches DB column 'message'
         },
@@ -43,7 +42,6 @@ const Contact = () => {
       });
       // Clear form
       setFormData({ name: "", email: "", subject: "", message: "" });
-      
     } catch (error) {
       console.error("Error sending message:", error.message);
       setStatus({
@@ -186,8 +184,6 @@ const Contact = () => {
           </form>
         </div>
       </div>
-
-    
     </div>
   );
 };

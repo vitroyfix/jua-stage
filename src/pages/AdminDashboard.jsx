@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 // 1. Import Supabase
 import { supabase } from "../supabaseClient";
 import NavBar from "../components/layout/NavBar";
-import Footer from "../components/layout/Footer";
 import "../styles/AdminDashboard.css";
 
 const AdminDashboard = () => {
   const [stages, setStages] = useState([]);
   const [comments, setComments] = useState([]);
-  const [activeTab, setActiveTab] = useState("stages"); 
-  
+  const [activeTab, setActiveTab] = useState("stages");
+
   const navigate = useNavigate();
 
   // 2. SECURITY CHECK & DATA FETCH
@@ -18,7 +17,9 @@ const AdminDashboard = () => {
     const checkAuthAndFetch = async () => {
       // Check for local token OR active Supabase session
       const token = localStorage.getItem("adminToken");
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
       if (!token && !session) {
         // Not logged in? Kick them out!
@@ -47,9 +48,9 @@ const AdminDashboard = () => {
     try {
       // Fetch stages ordered by newest first
       const { data, error } = await supabase
-        .from('stages')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("stages")
+        .select("*")
+        .order("created_at", { ascending: false });
 
       if (error) throw error;
       setStages(data);
@@ -62,9 +63,9 @@ const AdminDashboard = () => {
     try {
       // Fetch comments ordered by newest first
       const { data, error } = await supabase
-        .from('comments')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("comments")
+        .select("*")
+        .order("created_at", { ascending: false });
 
       if (error) throw error;
       setComments(data || []);
@@ -79,10 +80,7 @@ const AdminDashboard = () => {
 
     try {
       // 4. Supabase Delete Operation
-      const { error } = await supabase
-        .from('stages')
-        .delete()
-        .eq('id', id); // Match the ID row
+      const { error } = await supabase.from("stages").delete().eq("id", id); // Match the ID row
 
       if (error) {
         alert("Failed to delete stage: " + error.message);
@@ -98,30 +96,37 @@ const AdminDashboard = () => {
   return (
     <div className="admin-page">
       <NavBar />
-      
+
       <div className="admin-container">
         {/* Header with Logout Button */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-            <h1>Admin Dashboard</h1>
-            <button 
-                onClick={handleLogout} 
-                className="delete-btn" 
-                style={{ padding: "8px 16px", fontSize: "0.9rem" }}
-            >
-                Logout
-            </button>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1rem",
+          }}
+        >
+          <h1>Admin Dashboard</h1>
+          <button
+            onClick={handleLogout}
+            className="delete-btn"
+            style={{ padding: "8px 16px", fontSize: "0.9rem" }}
+          >
+            Logout
+          </button>
         </div>
-        
+
         {/* Tab Navigation */}
         <div className="admin-tabs">
-          <button 
-            className={activeTab === "stages" ? "active" : ""} 
+          <button
+            className={activeTab === "stages" ? "active" : ""}
             onClick={() => setActiveTab("stages")}
           >
             Manage Stages ({stages.length})
           </button>
-          <button 
-            className={activeTab === "comments" ? "active" : ""} 
+          <button
+            className={activeTab === "comments" ? "active" : ""}
             onClick={() => setActiveTab("comments")}
           >
             User Comments ({comments.length})
@@ -129,7 +134,6 @@ const AdminDashboard = () => {
         </div>
 
         <div className="admin-content">
-          
           {/* --- STAGES VIEW --- */}
           {activeTab === "stages" && (
             <div className="table-wrapper">
@@ -148,13 +152,15 @@ const AdminDashboard = () => {
                     <tr key={stage.id}>
                       <td>{stage.name}</td>
                       <td>
-                        <span className={`badge ${stage.category?.toLowerCase()}`}>
+                        <span
+                          className={`badge ${stage.category?.toLowerCase()}`}
+                        >
                           {stage.category}
                         </span>
                       </td>
                       <td>{stage.sacco || "-"}</td>
                       <td>
-                        <button 
+                        <button
                           className="delete-btn"
                           onClick={() => handleDeleteStage(stage.id)}
                         >
@@ -186,11 +192,8 @@ const AdminDashboard = () => {
               ))}
             </div>
           )}
-
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 };
