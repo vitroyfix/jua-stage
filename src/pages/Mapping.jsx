@@ -4,6 +4,7 @@ import { supabase } from "../supabaseClient";
 import { initializeMap } from "../services/MapApi";
 import NavBar from "../components/layout/NavBar";
 import "../styles/Mapping.css";
+import { ChevronsLeft, ChevronsRight, Search } from "lucide-react";
 
 // Fix marker icons
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
@@ -26,14 +27,12 @@ const parseGoogleUrl = (url) => {
   let lng = NaN;
   let name = "";
 
-  // 1. EXTRACT NAME (Common in Desktop URLs /place/Name/)
   const nameRegex = /\/place\/([^/]+)\//;
   const nameMatch = url.match(nameRegex);
   if (nameMatch) {
     name = decodeURIComponent(nameMatch[1].replace(/\+/g, " "));
   }
 
-  // 2. EXTRACT COORDS - Primary Patterns
   const pinRegex = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/; 
   const viewRegex = /@(-?\d+\.\d+),(-?\d+\.\d+)/;   
   const queryRegex = /[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/; 
@@ -53,7 +52,6 @@ const parseGoogleUrl = (url) => {
     lng = parseFloat(queryMatch[2]);
   }
 
-  // 3. BRUTE FORCE SCANNER: For messy Phone Proxy URLs
   if (isNaN(lat)) {
     const bruteRegex = /(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/;
     const bruteMatch = url.match(bruteRegex);
@@ -69,6 +67,9 @@ const parseGoogleUrl = (url) => {
 const Mapping = () => {
   const mapRef = useRef(null);
   const markerRef = useRef(null);
+
+  // --- NEW UI STATE ---
+  const [isCompressed, setIsCompressed] = useState(false);
 
   const [smartInput, setSmartInput] = useState(""); 
   const [placeInput, setPlaceInput] = useState("");
@@ -139,18 +140,12 @@ const Mapping = () => {
     }
   };
 
-  /**
-   * SMART LOCATE: Handles both Desktop URLs and Mobile Redirect Links.
-   * IMPROVED: Specifically detects googleusercontent to trigger expansion.
-   */
   const handleSmartLocate = async () => {
     if (!smartInput) return;
     setFeedback("Analyzing link...");
     setShowSaveForm(false);
 
     let urlToParse = smartInput.trim();
-
-    // Identify mobile proxy links that need unwrapping
     const needsExpansion = urlToParse.includes("googleusercontent.com") || urlToParse.includes("goo.gl");
 
     if (needsExpansion) {
@@ -203,57 +198,81 @@ const Mapping = () => {
       <div id="map" className="absolute top-0 left-0 w-full h-full z-0" />
       <div className="absolute top-2 left-8 right-8 z-[3000] mt-[2px] mx-[4px]"><NavBar /></div>
 
-      <div className="absolute top-[120px] bottom-[20px] left-9 w-[500px] z-[2000] pointer-events-none flex flex-col justify-start max-[600px]:left-4 max-[600px]:right-4 max-[600px]:w-auto">
-        <section className="map-controls pointer-events-auto">
-          <div className="controls-header">
-            <h3>Find a Location</h3>
-            <p className="subtitle">Synchronize Stage Data</p>
-          </div>
+      {/* MODIFIED SIDEBAR: Left aligned and compressible */}
+      <div 
+        className="absolute top-[120px] bottom-[20px] left-9 z-[2000] pointer-events-none flex flex-col justify-start max-[600px]:left-4 max-[600px]:right-4 transition-all duration-300"
+        style={{ width: isCompressed ? '60px' : '500px' }}
+      >
+        <section className="map-controls pointer-events-auto relative overflow-hidden">
+          {/* COMPRESSION TOGGLE BUTTON */}
+          <button 
+            onClick={() => setIsCompressed(!isCompressed)}
+            className="absolute top-4 right-4 text-gray-400 hover:text-amber-500 transition-colors z-[10]"
+          >
+            {isCompressed ? <ChevronsRight size={24} /> : <ChevronsLeft size={24} />}
+          </button>
 
-          <div className="control-group">
-            <label>Search Verified Stages</label>
-            <div className="input-with-btn">
-              <input type="text" value={placeInput} onChange={(e) => setPlaceInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearchPlace()} placeholder="e.g. Juja Stage" />
-              <button onClick={handleSearchPlace} disabled={isLoading}>{isLoading ? "..." : "Search"}</button>
-            </div>
-            {searchResults.length > 0 && (
-              <ul className="search-results-list">
-                {searchResults.map((r, i) => (
-                  <li key={i} onClick={() => { updateMap(r.lat, r.lon, r.display_name.split(",")[0]); setFeedback("Stage loaded."); }}>
-                    <strong>{r.display_name.split(",")[0]}</strong>
-                    {r.source === 'Database' && <small style={{ color: '#059669', display: 'block' }}>★ Verified Stage</small>}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          {!isCompressed ? (
+            <>
+              <div className="controls-header">
+                <h3>Find a Location</h3>
+                <p className="subtitle">Synchronize Stage Data</p>
+              </div>
 
-          {showGoogleRedirect && (
-            <div className="redirect-box" style={{ padding: '12px', background: '#eff6ff', borderRadius: '8px', border: '1px solid #dbeafe', marginBottom: '1rem' }}>
-              <p style={{ fontSize: '0.85rem', marginBottom: '8px' }}>Stage not found. Locate it on Google Maps then paste link below.</p>
-              <button onClick={() => window.open(`https://www.google.com/maps/place/Empire+State+Building/@40.7484405,-73.9856644,17z/\\n...\\nHow{encodeURIComponent(placeInput)}`, '_blank')} className="full-width-btn" style={{ background: '#4285F4', color: 'white' }}>Open Google Maps</button>
+              <div className="control-group">
+                <label>Search Verified Stages</label>
+                <div className="input-with-btn">
+                  <input type="text" value={placeInput} onChange={(e) => setPlaceInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearchPlace()} placeholder="e.g. Juja Stage" />
+                  <button onClick={handleSearchPlace} disabled={isLoading}>{isLoading ? "..." : "Search"}</button>
+                </div>
+                {searchResults.length > 0 && (
+                  <ul className="search-results-list">
+                    {searchResults.map((r, i) => (
+                      <li key={i} onClick={() => { updateMap(r.lat, r.lon, r.display_name.split(",")[0]); setFeedback("Stage loaded."); }}>
+                        <strong>{r.display_name.split(",")[0]}</strong>
+                        {r.source === 'Database' && <small style={{ color: '#059669', display: 'block' }}>★ Verified Stage</small>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {showGoogleRedirect && (
+                <div className="redirect-box" style={{ padding: '12px', background: '#eff6ff', borderRadius: '8px', border: '1px solid #dbeafe', marginBottom: '1rem' }}>
+                  <p style={{ fontSize: '0.85rem', marginBottom: '8px' }}>Stage not found. Locate it on Google Maps then paste link below.</p>
+                  <button onClick={() => window.open(`https://www.google.com/maps/place/Empire+State+Building/@40.7484405,-73.9856644,17z/\\n...\\nHow{encodeURIComponent(placeInput)}`, '_blank')} className="full-width-btn" style={{ background: '#4285F4', color: 'white' }}>Open Google Maps</button>
+                </div>
+              )}
+
+              <div className="divider"><span>OR</span></div>
+
+              <div className="control-group">
+                <label>Paste Link (Laptop or Phone)</label>
+                <div className="input-with-btn">
+                  <input type="text" placeholder="Paste URL from any device..." value={smartInput} onChange={(e) => setSmartInput(e.target.value)} />
+                  <button onClick={handleSmartLocate} style={{background: '#059669', color:'white'}}>Locate</button>
+                </div>
+
+                {showSaveForm && (
+                  <div className="save-form" style={{ marginTop: '15px', padding: '15px', background: '#fff7ed', borderRadius: '8px', border: '1px solid #fed7aa' }}>
+                    <label style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>Stage Name:</label>
+                    <input type="text" value={customStageName} onChange={(e) => setCustomStageName(e.target.value)} style={{ width: '100%', padding: '8px', margin: '10px 0', borderRadius: '4px', border: '1px solid #fdba74' }} />
+                    <button onClick={handleSaveCustomStage} className="full-width-btn" style={{ background: '#f59e0b', color: 'black' }}>Add to Database</button>
+                  </div>
+                )}
+              </div>
+
+              <div className="location-feedback" style={{ color: feedback.includes("❌") ? "red" : "#059669", marginTop: '10px' }}>{feedback}</div>
+            </>
+          ) : (
+            // COMPRESSED VIEW: Show only a search icon to decompress
+            <div 
+              className="flex items-center justify-center py-4 cursor-pointer"
+              onClick={() => setIsCompressed(false)}
+            >
+              <Search size={24} className="text-amber-500" />
             </div>
           )}
-
-          <div className="divider"><span>OR</span></div>
-
-          <div className="control-group">
-            <label>Paste Link (Laptop or Phone)</label>
-            <div className="input-with-btn">
-              <input type="text" placeholder="Paste URL from any device..." value={smartInput} onChange={(e) => setSmartInput(e.target.value)} />
-              <button onClick={handleSmartLocate} style={{background: '#059669', color:'white'}}>Locate</button>
-            </div>
-
-            {showSaveForm && (
-              <div className="save-form" style={{ marginTop: '15px', padding: '15px', background: '#fff7ed', borderRadius: '8px', border: '1px solid #fed7aa' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>Stage Name:</label>
-                <input type="text" value={customStageName} onChange={(e) => setCustomStageName(e.target.value)} style={{ width: '100%', padding: '8px', margin: '10px 0', borderRadius: '4px', border: '1px solid #fdba74' }} />
-                <button onClick={handleSaveCustomStage} className="full-width-btn" style={{ background: '#f59e0b', color: 'black' }}>Add to Database</button>
-              </div>
-            )}
-          </div>
-
-          <div className="location-feedback" style={{ color: feedback.includes("❌") ? "red" : "#059669", marginTop: '10px' }}>{feedback}</div>
         </section>
       </div>
     </section>
