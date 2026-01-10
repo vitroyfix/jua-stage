@@ -15,12 +15,24 @@ L.Icon.Default.mergeOptions({
 export const initializeMap = (mapId, center = [-1.286389, 36.817223], zoom = 13) => {
   const container = document.getElementById(mapId);
   if (!container) return null;
-  if (container._leaflet_id) container._leaflet_id = null;
+  
+  // Clean up if already initialized to prevent errors
+  if (container._leaflet_id) {
+    container._leaflet_id = null;
+  }
 
-  const map = L.map(mapId).setView(center, zoom);
+  // 1. Initialize map with zoomControl: false
+  const map = L.map(mapId, {
+    zoomControl: false 
+  }).setView(center, zoom);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "© OpenStreetMap contributors",
+  }).addTo(map);
+
+  // 2. Add Zoom Control to the Bottom Right
+  L.control.zoom({
+    position: 'bottomright'
   }).addTo(map);
 
   map.userLocationLayer = L.layerGroup().addTo(map);
@@ -35,13 +47,10 @@ export const geolocateUser = (map, onLocationFound, onError) => {
     return;
   }
 
-  // Clear previous stuff
   if (map.selectionLayer) map.selectionLayer.clearLayers();
   if (map.userLocationLayer) map.userLocationLayer.clearLayers();
   if (map._locationWatchId) navigator.geolocation.clearWatch(map._locationWatchId);
 
-  // --- CHANGE 2: ROBUST DRAG DETECTION ---
-  // If the user drags or zooms manually, we STOP following them.
   map._isFollowingUser = true;
   let isFirstFix = true;
 
@@ -49,7 +58,6 @@ export const geolocateUser = (map, onLocationFound, onError) => {
     map._isFollowingUser = false;
   };
   
-  // 'dragstart' only fires when the USER drags, not when code moves the map.
   map.on("dragstart", stopFollowing);
   map.on("zoomstart", stopFollowing);
 
@@ -80,7 +88,6 @@ export const geolocateUser = (map, onLocationFound, onError) => {
 
     if (isFirstFix) userDot.openPopup();
 
-    // Only move camera if the user hasn't dragged away yet
     if (map._isFollowingUser) {
       const targetZoom = isFirstFix ? 16 : map.getZoom();
       map.flyTo([latitude, longitude], targetZoom, { animate: true, duration: 1.5 });
@@ -105,7 +112,6 @@ export const stopTracking = (map) => {
 
 export const enableMapSelection = (map, onUpdate, onSelectPoint) => {
   if (!map) return;
-  let selectedPoints = [];
 
   map.on("click", (e) => {
     const { lat, lng } = e.latlng;
@@ -115,7 +121,6 @@ export const enableMapSelection = (map, onUpdate, onSelectPoint) => {
       map._locationWatchId = null;
     }
 
-    const pointId = `${lat}-${lng}-${Date.now()}`;
     const popupContent = document.createElement("div");
     popupContent.style.textAlign = "center";
     popupContent.innerHTML = `
@@ -133,15 +138,16 @@ export const enableMapSelection = (map, onUpdate, onSelectPoint) => {
     const removeMsg = document.createElement("div");
     removeMsg.innerText = "Remove Pin";
     removeMsg.style.cssText = "color:red; font-size:0.75rem; cursor:pointer; margin-top:8px;";
-    removeMsg.onclick = () => map.selectionLayer.removeLayer(marker);
-
-    popupContent.appendChild(addBtn);
-    popupContent.appendChild(removeMsg);
-
+    
     const marker = L.marker([lat, lng], { draggable: true })
       .addTo(map.selectionLayer)
       .bindPopup(popupContent)
       .openPopup();
+
+    removeMsg.onclick = () => map.selectionLayer.removeLayer(marker);
+
+    popupContent.appendChild(addBtn);
+    popupContent.appendChild(removeMsg);
 
     if (onSelectPoint) onSelectPoint({ lat, lng });
     marker.on("dragend", (event) => {

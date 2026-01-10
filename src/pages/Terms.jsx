@@ -1,6 +1,5 @@
 import React from "react";
 import NavBar from "../components/layout/NavBar";
-import Footer from "../components/layout/Footer";
 import "../styles/Terms.css";
 
 const Terms = () => {
@@ -78,7 +77,7 @@ const Terms = () => {
             <h2>7. Contact Us</h2>
             <p>
               If you have any questions about these Terms, please contact us via
-              our footer form or email us directly at
+              our contact form or email us directly at
               <a href="mailto:support@juastage.com"> support@juastage.com</a>.
             </p>
           </section>

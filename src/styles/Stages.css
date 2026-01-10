@@ -13,7 +13,6 @@
   font-family: "Arial", sans-serif;
 }
 
-/* Map background */
 #map {
   position: absolute;
   top: 0;
@@ -23,7 +22,7 @@
   z-index: 0;
 }
 
-/* --- NAVBAR (Top) --- */
+/* --- NAVBAR WRAPPER --- */
 .hero-overlay {
   position: absolute;
   top: 10px;
@@ -42,33 +41,12 @@
   width: 100%;
 }
 
-/* --- FOOTER (Bottom) --- */
-.footer-overlay {
-  position: absolute;
-  bottom: 2px;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  z-index: 3000;
-  padding: 0 2rem;
-  background: #fff;
-  border-top: 1px solid #e5e7eb;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-}
-
-.footer-overlay > * {
-  pointer-events: auto;
-  width: 100%;
-}
-
-/* --- SIDEBAR --- */
+/* --- SIDEBAR CONTAINER --- */
 .stages-sidebar {
   position: absolute;
   left: 2rem;
-  top: 120px;
-  bottom: 200px;
+  top: 90px;
+  bottom: 20px;
   width: 380px;
   background-color: #ffffff;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -78,41 +56,49 @@
   flex-direction: column;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  
+  /* Default State Margins */
+  margin-top: 30px; 
 }
 
-/* Expanded sidebar */
+/* --- EXPANDED STATE (Fixes the gap issue) --- */
 .stages-sidebar.expanded {
+  position: absolute;
+  top: 80px;     /* Sit directly below navbar */
   left: 0;
   width: 100%;
-  top: 80px;
-  bottom: 70px;
+  height: calc(100vh - 80px); /* Full height remaining */
+  bottom: 0;
+  
+  /* vital: Override any inline styles to remove gap */
+  margin-top: 0 !important; 
   border-radius: 0;
   box-shadow: none;
 }
 
-/* Sidebar header */
+/* --- HEADER --- */
 .stages-header {
   flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.2rem;
+  /* Added top margin to match your snippet design */
+  margin-top: 20px; 
+  padding: 0 1.5rem 1rem 1.5rem;
   background-color: #fff;
   border-bottom: 1px solid #f3f4f6;
 }
 
-/* Title */
 .stages-title {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  margin: 0;
   color: #111;
+  margin: 0;
 }
 
-/* Toggle button */
 .toggle-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
@@ -120,95 +106,88 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  color: #333;
+  font-size: 1rem;
+  color: #555;
+  transition: all 0.2s;
 }
 
-/* Search container */
+.toggle-btn:hover {
+  background: #f3f4f6;
+  color: #000;
+}
+
+/* --- SEARCH BAR --- */
 .search-container {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   flex: 1;
-  margin-left: 1rem;
+  margin: 0 1rem;
+  position: relative;
 }
 
-/* Input field */
 .search-container input {
-  flex: 1;
-  padding: 10px;
-  border-radius: 6px;
+  width: 100%;
+  padding: 10px 36px 10px 12px; /* Space for icon on right */
+  border-radius: 8px;
   border: 1px solid #e5e7eb;
   font-size: 0.9rem;
   outline: none;
-  background-color: #2c2c2c4b;
+  background-color: #f9fafb;
   color: #111;
-  min-width: 0;
+  transition: all 0.2s;
 }
 
-/* Placeholder */
-.search-container input::placeholder {
-  color: #999;
-  font-style: italic;
-}
-
-/* Focus */
 .search-container input:focus {
-  border-color: #fca80d;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(41, 39, 18, 0);
+  border-color: #f59e0b;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
 }
 
-/* Search icon */
-.search-container .lucide-search {
-  cursor: pointer;
-  color: #555;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
+.search-container svg {
+  position: absolute;
+  right: 10px;
+  color: #9ca3af;
+  pointer-events: none;
 }
 
-.search-container .lucide-search:hover {
-  color: #0000004b;
-}
-
-/* Scrollable area for cards */
+/* --- SCROLL AREA --- */
 .stages-scroll-area {
   flex-grow: 1;
   overflow-y: auto;
-  padding: 1rem 1.2rem;
+  /* Matches your snippet's spacing */
+  margin-top: 20px; 
+  padding: 0 1.5rem 2rem 1.5rem;
 }
 
-/* Grid for cards */
+/* --- GRID --- */
 .stages-grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: 1fr;
 }
 
+/* When expanded, show multiple columns if space permits */
 .stages-sidebar.expanded .stages-grid {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
 }
 
-/* Card styling */
-.stage-card {
-  padding: 1rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.stage-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-/* Mobile responsiveness */
-@media (max-width: 600px) {
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
   .stages-sidebar {
     width: calc(100% - 2rem);
     left: 1rem;
+    right: 1rem;
+    bottom: 20px;
+  }
+
+  .stages-sidebar.expanded {
     top: 80px;
-    bottom: 80px;
+    margin-top: 0 !important;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    border-radius: 0;
   }
 }
